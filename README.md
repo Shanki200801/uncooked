@@ -55,6 +55,12 @@ From the test emulator.
 **From a release:** download the APK from the [latest release](https://github.com/Shanki200801/uncooked/releases/latest) on your phone, open it, and allow
 your browser to install apps when Android asks. Compare its SHA-256 with the one in the release notes.
 
+**Google Play Protect may block the APK.** In some countries it
+[blocks apps](https://developers.google.com/android/play-protect/warning-dev-guidance) that ask for accessibility
+access when they are installed from a browser, chat app or file manager. Uncooked needs that access to see what is
+on screen. You do not have to turn Play Protect off: you can wait for a version it accepts, or read the code and
+build it yourself.
+
 **From source:** JDK 17 and the Android SDK with platform 36 and build tools 36.0.0.
 
 ```bash
