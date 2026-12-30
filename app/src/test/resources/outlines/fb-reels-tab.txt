@@ -1,0 +1,72 @@
+pkg com.facebook.katana
+0 FrameLayout # [0,0][1220,2712] 
+1 HorizontalScrollView #(name removed) [0,128][1220,2712] S
+2 FrameLayout #(name removed) [0,128][1220,2712] 
+3 ViewPager #(name removed) [0,128][1220,2644] S
+4 FrameLayout #(name removed) [0,128][1220,2644] 
+5 ViewGroup # [0,128][1220,2644] 
+6 RecyclerView #(name removed) [0,254][1220,2644] S
+7 ViewGroup # [0,254][1220,255] 
+7 ViewGroup # [0,255][1220,2644] 
+8 ViewGroup # [0,255][1220,2644] cD
+9 Button # [0,255][1220,2644] lD
+10 ViewGroup # [0,255][1220,2644] 
+11 ViewGroup # [0,255][1220,2644] 
+12 FrameLayout # [0,255][1220,2644] cD =Video
+10 ViewGroup # [0,1845][1220,2644] 
+11 ViewGroup # [0,1845][1220,2644] 
+12 ViewGroup # [0,2298][1085,2613] 
+13 ViewGroup # [0,2298][1085,2613] 
+14 ViewGroup # [0,2298][1085,2298] h
+14 ViewGroup # [0,2298][1085,2505] 
+15 ViewGroup # [0,2298][1085,2505] 
+16 Button # [34,2315][135,2416] cD
+16 Button # [135,2358][540,2426] cD
+17 ViewGroup # [203,2371][517,2413] 
+16 Button # [158,2311][518,2363] cTD
+16 Button # [557,2331][736,2401] cD
+17 ViewGroup # [583,2340][710,2392] TD
+16 ViewGroup # [34,2433][1040,2505] 
+17 Button # [34,2439][1040,2497] cD
+18 Button # [464,2439][698,2491] cT
+18 Button # [709,2439][826,2491] cT
+18 Button # [837,2439][1027,2491] cT
+14 ViewGroup # [0,2505][1085,2613] 
+15 ViewGroup # [0,2505][1085,2613] 
+16 ViewGroup # [0,2505][1085,2613] 
+17 ViewGroup # [34,2528][1085,2607] 
+18 ViewGroup # [34,2528][1085,2607] clD
+19 ViewGroup # [340,2544][830,2589] TD
+12 ViewGroup # [1085,1845][1220,2613] 
+13 ViewGroup # [1085,1845][1220,2613] 
+14 ViewGroup # [1085,1845][1220,2018] 
+15 Button # [1085,1845][1220,1958] clD
+15 Button # [1085,1948][1220,2018] clD
+14 Button # [1085,2018][1220,2191] cD
+15 ViewGroup # [1085,2121][1220,2191] TD
+14 ViewGroup # [1085,2191][1220,2364] 
+15 Button # [1085,2191][1220,2364] cD
+16 ViewGroup # [1085,2294][1220,2364] TD
+14 Button # [1085,2364][1220,2537] cD
+15 ViewGroup # [1085,2467][1220,2537] TD
+14 ViewGroup # [1085,2537][1220,2613] 
+15 Button # [1085,2537][1220,2613] cD
+11 ViewGroup # [0,2293][1220,2574] 
+11 ViewGroup # [0,2574][1220,2644] 
+4 ViewGroup # [0,378][1220,839] 
+5 ViewGroup # [34,412][1096,544] TD
+5 ViewGroup # [1118,435][1163,480] c
+5 ViewGroup # [34,555][1096,672] TD
+5 Button # [34,703][1186,804] cD
+3 FrameLayout # [0,128][1220,252] c
+4 Button #(name removed) [11,128][135,252] cD =Menu
+4 Button #(name removed) [837,128][961,252] clD =Create
+4 Button #(name removed) [961,128][1085,252] cD =Search
+4 Button #(name removed) [1085,128][1209,252] clD
+3 ActionBar$Tab #(name removed) [0,252][204,376] scD =Reels
+3 ActionBar$Tab #(name removed) [204,252][408,376] cD =Home
+3 ActionBar$Tab #(name removed) [408,252][611,376] cD =Friends
+3 ActionBar$Tab #(name removed) [611,252][814,376] cD =Marketplace
+3 ActionBar$Tab #(name removed) [814,252][1017,376] cD =Notifications
+3 ActionBar$Tab #(name removed) [1017,252][1220,376] cD =Profile
+nodes 70

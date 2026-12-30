@@ -1,0 +1,43 @@
+pkg com.google.android.youtube
+0 FrameLayout # [0,0][1220,2712] 
+1 DrawerLayout #more_drawer_container [0,0][1220,2712] 
+2 FrameLayout #slim_status_bar_player_container [0,0][1220,2712] 
+3 FrameLayout #accessibility_layer_container [0,0][1220,2644] 
+4 ViewGroup #watch_while_layout_coordinator_layout [0,0][1220,2644] 
+5 ScrollView #browse_fragment_layout_coordinator_layout [0,0][1220,2509] 
+6 FrameLayout #nerd_stats_container [0,128][1220,2509] 
+6 RecyclerView #reel_recycler [0,128][1220,2509] 
+7 FrameLayout #reel_player_page_container [0,128][1220,2509] 
+8 ViewGroup # [0,1483][1220,2509] 
+9 Button # [45,2199][135,2289] cD
+9 Button # [158,2199][467,2289] cD
+9 Button # [467,2199][688,2289] cD
+9 View # [45,2311][1040,2362] cD
+9 View # [808,2311][971,2362] cD
+9 ViewGroup # [0,2373][1040,2475] S
+10 Button # [45,2390][169,2458] D
+10 Button # [192,2390][660,2458] cD
+10 Button # [683,2390][1040,2458] cD
+9 RadioButton # [1040,1483][1220,1652] cD
+9 Button # [1040,1652][1220,1821] cD
+9 RadioButton # [1040,1821][1220,1990] clD
+9 Button # [1040,1990][1220,2159] cD
+9 Button # [1040,2159][1220,2328] cD
+9 Button # [1040,2328][1220,2509] cD
+6 FrameLayout #toolbar_container [0,0][1220,263] 
+7 ViewGroup #toolbar [0,128][1220,263] 
+8 ViewGroup # [0,128][1220,263] 
+9 Button # [826,139][940,252] cD
+9 Button # [961,139][1075,252] cD
+10 ViewGroup # [1052,195][1052,195] h
+9 Button # [1096,139][1210,252] cD
+10 ViewGroup # [1187,195][1187,195] h
+4 HorizontalScrollView #pivot_bar [0,2509][1220,2644] 
+5 LinearLayout # [0,2509][1220,2644] 
+6 Button # [0,2509][305,2644] cD
+6 Button # [305,2509][610,2644] scD
+6 Button # [610,2509][915,2644] cD
+6 Button # [915,2509][1220,2644] cD
+1 ViewGroup #reel_time_bar [0,0][1220,2712] 
+2 SeekBar # [0,2440][1220,2575] cD
+nodes 41

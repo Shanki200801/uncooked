@@ -1,0 +1,66 @@
+pkg com.facebook.katana
+0 FrameLayout # [0,0][1220,2712] 
+1 HorizontalScrollView #(name removed) [0,128][1220,2712] S
+2 FrameLayout #(name removed) [0,128][1220,2712] 
+3 ViewPager #(name removed) [0,128][1220,2712] S
+4 RecyclerView #list [0,128][1220,2712] S
+5 ViewGroup # [0,128][1220,309] 
+6 ViewGroup # [0,128][1220,309] 
+7 ViewGroup # [0,128][1220,309] 
+8 ViewGroup # [0,128][1220,303] 
+9 ViewGroup # [0,128][1220,179] 
+10 ViewGroup # [0,128][1220,178] cD
+9 ViewGroup # [34,179][1186,303] 
+10 ViewGroup # [34,179][1186,303] c
+11 ViewGroup # [34,179][1186,303] 
+12 Button # [34,179][248,303] clD
+13 ViewGroup # [119,218][214,263] 
+12 Button # [248,179][465,303] cD
+13 ViewGroup # [367,218][431,263] 
+12 Button # [465,179][699,303] cD
+13 ViewGroup # [584,218][665,263] 
+12 Button # [699,179][835,303] cD
+12 Button # [1084,179][1186,303] cD
+5 ViewGroup # [0,309][1220,1839] 
+6 ViewGroup # [0,309][1220,1833] 
+7 ViewGroup # [0,309][1220,1833] 
+8 ViewGroup # [0,309][1220,422] 
+9 ViewGroup # [0,309][1220,422] D =Reels
+10 ImageView # [34,337][90,393] 
+10 ViewGroup # [113,339][994,391] TD =Reels
+10 Button # [1000,309][1113,422] cD
+10 Button # [1101,309][1214,422] cD
+8 RecyclerView # [0,422][1220,1799] S
+9 ViewGroup # [34,422][808,1799] 
+10 Button # [34,422][808,1799] clD
+11 Button # [34,422][808,1799] 
+12 ViewGroup # [34,422][808,1799] 
+11 Button # [724,450][780,506] cD
+12 Button # [724,450][780,506] cD
+9 ViewGroup # [808,422][1220,1799] 
+10 Button # [831,422][1220,1799] clD
+11 Button # [831,422][1220,1799] 
+12 ViewGroup # [831,422][1220,1799] 
+5 ViewGroup # [0,1839][1220,2712] 
+6 ViewGroup # [0,1839][1220,2712] 
+7 ViewGroup # [0,1839][1220,2712] 
+8 ViewGroup # [0,1839][1220,2712] 
+9 ViewGroup # [0,1839][1220,2020] c
+10 Button # [34,1873][147,1986] clD
+11 ViewGroup # [45,1884][135,1974] 
+10 ViewGroup # [170,1869][947,1924] TD
+11 Button # [170,1869][435,1924] cTD
+11 Button # [516,1869][665,1924] cT
+10 ViewGroup # [170,1936][286,1978] TD
+10 Button # [970,1839][1094,1957] cD
+10 Button # [1102,1839][1220,1957] cD
+9 ViewGroup # [34,2020][1186,2144] 
+10 ViewGroup # [34,2020][1186,2144] 
+11 ViewGroup # [34,2020][1186,2144] clTD
+12 Button # [1074,2066][1184,2121] cT
+9 ViewGroup # [0,2144][1220,2712] 
+10 ViewGroup # [0,2144][1220,2712] 
+11 ViewGroup # [0,2144][1220,2712] 
+12 ViewGroup # [0,2144][1220,2712] c
+13 Button # [0,2144][1220,2712] cD
+nodes 64
