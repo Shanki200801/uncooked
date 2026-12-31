@@ -227,6 +227,11 @@ class GuardService : AccessibilityService() {
         if (leftBehindPanel(guarded, ignoredPackages(), appWindows(), s.overlay.behindPanel)) leaveAndSettle(s)
     }
 
+    /** The tile started or ended a pause, perhaps with a panel up or a blocked screen in front. */
+    internal fun pauseChanged() {
+        session?.let(::leaveAndSettle)
+    }
+
     private fun leaveAndSettle(s: Session) {
         leave(s)
         // Look again once the windows have settled: the new app may be a guarded one.
@@ -284,7 +289,7 @@ class GuardService : AccessibilityService() {
     }
 
     companion object {
-        /** The connected service, for the debug build's tests. */
+        /** The connected service. */
         internal var live: GuardService? = null
             private set(value) {
                 field = value
@@ -293,6 +298,14 @@ class GuardService : AccessibilityService() {
 
         /** Told, on the main thread, when the service connects or stops. */
         internal var onLiveChange: (() -> Unit)? = null
+
+        /** Switched on in system settings, whether or not it is connected yet. */
+        internal fun isOn(context: Context): Boolean {
+            val own = "${context.packageName}/${GuardService::class.java.name}"
+            val short = "${context.packageName}/.service.GuardService"
+            return Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+                .orEmpty().split(':').any { it == own || it == short }
+        }
 
         private const val ROTATE_MS = 300L
         private const val SETTLE_MS = 300L

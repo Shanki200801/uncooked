@@ -2,9 +2,9 @@ package io.github.shanki200801.uncooked.ui
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
-import android.provider.Settings
 import android.text.InputType
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -22,6 +22,7 @@ import io.github.shanki200801.uncooked.core.defaultAppConfig
 import io.github.shanki200801.uncooked.core.touch
 import io.github.shanki200801.uncooked.data.Store
 import io.github.shanki200801.uncooked.service.GuardService
+import io.github.shanki200801.uncooked.service.runTileAction
 import java.time.LocalDate
 import kotlin.concurrent.thread
 
@@ -47,6 +48,9 @@ class MainActivity : Activity() {
 
     internal val dialogs = mutableListOf<AlertDialog>()
 
+    /** Opened by a tap on the Quick Settings tile that is still to be carried out. */
+    private var fromTile = false
+
     private lateinit var scroll: ScrollView
     private val later = Runnable { render() }
 
@@ -58,6 +62,9 @@ class MainActivity : Activity() {
             detail = it.getString(DETAIL).orEmpty()
             statsDays = it.getInt(DAYS, 1)
         }
+        // Opened again from Recents, Android repeats the first intent; the tile was not tapped again.
+        val repeated = savedInstanceState != null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        fromTile = !repeated && intent.getBooleanExtra(TILE, false)
         live = this
     }
 
@@ -80,6 +87,26 @@ class MainActivity : Activity() {
             store.stats = store.stats.touch(today)
         }
         render()
+        continueFromTile()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        fromTile = intent.getBooleanExtra(TILE, false)
+    }
+
+    /**
+     * The tile sends its tap here when the password is needed. Any app can start this activity, so without a
+     * password to ask for nothing happens.
+     */
+    private fun continueFromTile() {
+        if (!fromTile) return
+        fromTile = false
+        if (store.config.lockHash == null || !isServiceOn()) return
+        guarded {
+            runTileAction(this, store.config.tile)
+            render()
+        }
     }
 
     override fun onPause() {
@@ -196,12 +223,7 @@ class MainActivity : Activity() {
         return insets
     }
 
-    internal fun isServiceOn(): Boolean {
-        val own = "$packageName/${GuardService::class.java.name}"
-        val short = "$packageName/.service.GuardService"
-        return Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
-            .orEmpty().split(':').any { it == own || it == short }
-    }
+    internal fun isServiceOn(): Boolean = GuardService.isOn(this)
 
     // --- changes
 
@@ -280,6 +302,9 @@ class MainActivity : Activity() {
 
         /** The password was given in this visit. It outlives a rotation, not the process. */
         private var unlocked = false
+
+        /** The extra that marks a start by the tile. */
+        internal const val TILE = "tile"
 
         private const val PAGE = "page"
         private const val DETAIL = "detail"

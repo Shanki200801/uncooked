@@ -32,6 +32,7 @@ class ConfigJsonTest {
             popupMessage = "Go \"outside\"\nnow",
             pausesPerDay = 7,
             lockHash = "c2FsdA==:aGFzaA==",
+            tile = TileAction.PAUSE_15,
         )
 
         assertEquals(config, ConfigJson.decode(ConfigJson.encode(config)))

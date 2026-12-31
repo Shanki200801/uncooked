@@ -17,8 +17,6 @@ import io.github.shanki200801.uncooked.core.defaultAppConfig
 import io.github.shanki200801.uncooked.core.features
 import io.github.shanki200801.uncooked.core.isActive
 import io.github.shanki200801.uncooked.core.left
-import io.github.shanki200801.uncooked.core.markPaused
-import io.github.shanki200801.uncooked.core.start
 import io.github.shanki200801.uncooked.data.InstalledApp
 import io.github.shanki200801.uncooked.data.InstalledApps
 import io.github.shanki200801.uncooked.data.addableApps
@@ -93,12 +91,7 @@ private fun MainActivity.choosePause() {
 }
 
 private fun MainActivity.pause(minutes: Int) {
-    val today = LocalDate.now().toEpochDay()
-    val started = store.pauses.start(minutes, System.currentTimeMillis(), today, store.config.pausesPerDay)
-    if (started != null) {
-        store.pauses = started
-        store.stats = store.stats.markPaused(today)
-    }
+    store.startPause(minutes)
     render()
 }
 

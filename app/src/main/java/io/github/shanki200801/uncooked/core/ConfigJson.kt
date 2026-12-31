@@ -25,6 +25,7 @@ object ConfigJson {
             .put("popupMessage", c.popupMessage)
             .put("pausesPerDay", c.pausesPerDay)
             .put("lockHash", c.lockHash) // a null value leaves the key out
+            .put("tile", c.tile.name)
             .toString()
     }
 
@@ -41,6 +42,7 @@ object ConfigJson {
             popupMessage = o.optString("popupMessage", d.popupMessage),
             pausesPerDay = o.optInt("pausesPerDay", d.pausesPerDay).coerceIn(0, 10),
             lockHash = if (o.isNull("lockHash")) null else o.optString("lockHash"),
+            tile = o.optEnum("tile", d.tile),
         )
     }
 

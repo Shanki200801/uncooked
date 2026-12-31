@@ -43,6 +43,7 @@ data class Config(
     val popupMessage: String = "",
     val pausesPerDay: Int = 3,
     val lockHash: String? = null,
+    val tile: TileAction = TileAction.SWITCH_OFF,
 )
 
 fun defaultAppConfig(pkg: String): AppConfig {

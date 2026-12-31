@@ -8,7 +8,10 @@ import io.github.shanki200801.uncooked.core.PauseJson
 import io.github.shanki200801.uncooked.core.PauseState
 import io.github.shanki200801.uncooked.core.StatsBook
 import io.github.shanki200801.uncooked.core.StatsJson
+import io.github.shanki200801.uncooked.core.markPaused
+import io.github.shanki200801.uncooked.core.start
 import io.github.shanki200801.uncooked.core.withDefaults
+import java.time.LocalDate
 
 /**
  * Everything the app keeps. There is one per process, which holds the decoded values, so reading is cheap.
@@ -45,6 +48,19 @@ class Store private constructor(context: Context) {
             cachedPauses = value
             write(PAUSES, PauseJson.encode(value))
         }
+
+    /** False when today has no pause left. */
+    fun startPause(minutes: Int): Boolean {
+        val today = LocalDate.now().toEpochDay()
+        pauses = pauses.start(minutes, System.currentTimeMillis(), today, config.pausesPerDay) ?: return false
+        stats = stats.markPaused(today)
+        return true
+    }
+
+    /** The pause still counts as used. */
+    fun endPause() {
+        pauses = pauses.copy(untilMs = 0)
+    }
 
     /** Calls [l] after the config changes. Call the returned function to stop. */
     fun onConfigChange(l: () -> Unit): () -> Unit {

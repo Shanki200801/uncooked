@@ -1,12 +1,20 @@
 package io.github.shanki200801.uncooked.ui
 
+import android.annotation.TargetApi
 import android.app.AlertDialog
+import android.app.StatusBarManager
+import android.content.ComponentName
+import android.graphics.drawable.Icon
+import android.os.Build
 import android.text.InputFilter
 import android.text.InputType
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.Toast
 import io.github.shanki200801.uncooked.R
 import io.github.shanki200801.uncooked.core.LockHash
+import io.github.shanki200801.uncooked.core.TileAction
+import io.github.shanki200801.uncooked.service.BlockingTile
 
 private const val MESSAGE_LENGTH = 200
 
@@ -36,6 +44,19 @@ internal fun MainActivity.settingsPage(column: LinearLayout) {
             }
         }
     }
+    column.card(getString(R.string.tile_card)) {
+        body(getString(R.string.tile_help))
+        val options = TileAction.entries.map {
+            it to (it.pauseMinutes?.let { m -> getString(R.string.tile_pause, m) } ?: getString(R.string.tile_switch_off))
+        }
+        choice("tile", options, config.tile) { action -> change { it.copy(tile = action) } }
+        body(getString(if (config.tile == TileAction.SWITCH_OFF) R.string.tile_switch_off_help else R.string.tile_pause_help))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            primaryButton(getString(R.string.tile_add), "addTile") { addTile() }
+        } else {
+            body(getString(R.string.tile_add_help))
+        }
+    }
     column.card(getString(R.string.password_card)) {
         if (config.lockHash == null) {
             body(getString(R.string.password_off))
@@ -53,6 +74,21 @@ internal fun MainActivity.settingsPage(column: LinearLayout) {
         val version = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
         body(getString(R.string.about, version))
         body(getString(R.string.credits), 10)
+    }
+}
+
+/** Android asks the user, and does nothing if the tile is there already. */
+@TargetApi(Build.VERSION_CODES.TIRAMISU)
+private fun MainActivity.addTile() {
+    getSystemService(StatusBarManager::class.java).requestAddTileService(
+        ComponentName(this, BlockingTile::class.java),
+        getString(R.string.app_name),
+        Icon.createWithResource(this, R.drawable.ic_tile),
+        mainExecutor,
+    ) { result ->
+        if (result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) {
+            Toast.makeText(this, R.string.tile_already_added, Toast.LENGTH_SHORT).show()
+        }
     }
 }
 
