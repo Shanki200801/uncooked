@@ -46,6 +46,9 @@ The sizes of the bars are the ones Android reports.
 Panels scroll when the text does not fit ([Panels.kt](../app/src/main/java/io/github/shanki200801/uncooked/service/Panels.kt)). Tested at font scale 2.0 in
 landscape.
 
+At that size on a narrow screen the keyboard lies over part of the buttons in the password dialog. Close the
+keyboard to reach them.
+
 ## Split screen, freeform, pop-up windows
 
 - Each app is measured against its own window, so the Instagram Reel and YouTube Shorts rules work in a half,
