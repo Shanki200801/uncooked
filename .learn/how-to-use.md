@@ -62,6 +62,10 @@ resets the no-pause streak.
 - **Countdown before Continue** (Mindful Open, 3 to 60 s, default 10).
 - **Wait before "Keep going"** (5 to 300 s, default 60) and **Break message**.
 - **Pauses per day** (0 to 10).
+- **Quick Settings tile**: what a tap on the tile does: **Switch Uncooked off** (the default, for payment apps) or
+  **Pause blocking** for 5, 15 or 30 minutes. **Add the tile** puts it in Quick Settings (Android 13 and later; on
+  Android 12, add it with the pencil there). While Uncooked is off, a tap opens Accessibility settings. When it is set to
+  pause, a tap during a pause ends it. With a password set, the tile asks for it.
 - **Password**: asked once per visit before changing a setting or pausing. There is no recovery. To reset it
   you must clear the app's data or reinstall, which also deletes settings and counts.
 
@@ -98,6 +102,7 @@ Uncooked does not stop you from switching it off or uninstalling it.
 | A short video is not blocked | The app may have changed, or be in split screen. See [quirks.md](quirks.md) |
 | Something useful got blocked | Switch that option off, or add a break, and report it |
 | A website is not blocked | Check the browser is in the list and the address bar is visible |
+| A payment or bank app complains about accessibility | Switch Uncooked off while you pay, with the tile or Android's shortcut. See [the README](../README.md#payment-and-bank-apps) |
 | A panel will not go | Press Home. Uncooked never covers the navigation bar |
 
 ## Uninstall

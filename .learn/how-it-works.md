@@ -133,6 +133,12 @@ for follow-ups: the DM grace period, retrying Back or a tap, looking again after
 
 The Mindful Open and Anti-Scroll counts live in memory. A restart of the service resets them.
 
+## Quick Settings tile
+
+[BlockingTile.kt](../app/src/main/java/io/github/shanki200801/uncooked/service/BlockingTile.kt) runs only while Quick Settings is open. What a tap does is decided in
+[Tile.kt](../app/src/main/java/io/github/shanki200801/uncooked/core/Tile.kt). Switching off uses `disableSelf()`; there is no opposite, so a tap while it is off
+opens Accessibility settings. With a password set, the tap goes to the activity, which asks for it.
+
 ## Website blocking
 
 [BrowserBar.kt](../app/src/main/java/io/github/shanki200801/uncooked/service/BrowserBar.kt) reads the address bar by its view id. Firefox and Fennec draw the

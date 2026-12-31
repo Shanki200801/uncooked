@@ -38,6 +38,23 @@ Uncooked itself):
 Also: a pause of 5, 15 or 30 minutes (3 a day unless you change it), a password lock, and stats, including
 screen time if you allow it.
 
+## Payment and bank apps
+
+Some payment (UPI) and bank apps refuse to work, or show a warning, while an accessibility service from outside
+the Play Store is on. Uncooked is one. It has to be **switched off** while you pay; pausing it is not enough.
+
+- **The Uncooked tile.** In Uncooked, open **Settings > Quick Settings tile** and press **Add the tile**. One tap
+  then switches Uncooked off. Android does not let an app switch its own accessibility service on, so a second tap
+  opens Accessibility settings, where you switch it on again.
+- **Android's own shortcut** works both ways. In **Settings > Accessibility > Uncooked**, turn on **Uncooked
+  shortcut** and choose a way to use it, such as holding both volume keys. The names differ between phones.
+
+If the payment app still complains, close it in Recents and open it again. **Blocking stays off until you switch
+it on.**
+
+The tile can also be set to pause blocking for 5, 15 or 30 minutes instead. If you set a password, the tile asks
+for it. Android's own shortcut does not.
+
 ## Screenshots
 
 From the test emulator.

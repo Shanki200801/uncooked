@@ -76,6 +76,8 @@ Android version other than 17.
 
 - **"Restricted settings".** On Android 13 and later, an app installed from a file cannot be switched on as an
   accessibility service until you allow it; see [how-to-use.md](how-to-use.md).
+- **Payment and bank apps** may refuse to run while a service from outside the Play Store is on. `isAccessibilityTool`
+  stays `false`: Uncooked is not a tool for people with disabilities. The tile switches the service off instead.
 - **Stale trees.** For apps outside the service's list, the node copy can be out of date. Guarded apps are
   fresh. The debug command `fresh` clears the cache before reading (Android 13 and later).
 - **`uiautomator` suspends accessibility services** while it runs. The test scripts do not use it.

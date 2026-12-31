@@ -44,6 +44,7 @@ emulator takes about 20 minutes.
 | `split` | split screen and freeform |
 | `service` | service killed, switched off and on; what it listens to when idle |
 | `screens` | the app's own screens: onboarding, app options, adding apps, pause, password, settings, stats |
+| `tile` | the Quick Settings tile: off, pause, password |
 
 `E2E_CLEAN=1` uninstalls first. Screenshots go to `build/screenshots/e2e`; set `E2E_SHOTS` to change that.
 Pictures of the app's own screens go to `build/screenshots/app`; set `APP_SHOTS_DIR` to change that.
