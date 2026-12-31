@@ -23,7 +23,12 @@ ui() {
 }
 # The dialog goes and the page is drawn again before the next tap.
 cancel() { ui dialog:cancel && sleep 1; }
-type_into() { ui "$1" && sleep 0.5 && adbx shell input text "$2" && sleep 0.5; }
+# Closes the keyboard afterwards: with large text it lies over part of the dialog, and a tap meant for the next
+# field can hit Cancel.
+type_into() {
+    ui "$1" && sleep 0.5 && adbx shell input text "$2" && sleep 0.5 || return 1
+    if keyboard_shown; then back_key; sleep 0.5; fi
+}
 # setting <jq filter> <expected>
 setting() { [ "$(send getconfig | jq -r "$1")" = "$2" ]; }
 app_screen() {
